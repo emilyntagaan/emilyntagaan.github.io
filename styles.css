@@ -363,7 +363,7 @@ section { position: relative; }
 .gallery-group-name { font-family: 'Dancing Script', cursive; font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 700; line-height: 1.1; color: var(--cream); }
 .gallery-group-desc { color: var(--cream); opacity: 0.85; max-width: 52ch; margin: 0.5rem auto 0; line-height: 1.7; }
 
-.photo-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem 1.75rem; }
+.photo-gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.75rem; }
 .photo-frame { background: var(--cream-light); padding: 10px 10px 14px; border-radius: 6px; transition: transform 0.3s ease; }
 .photo-frame:nth-child(odd) { transform: rotate(-1.2deg); }
 .photo-frame:nth-child(even) { transform: rotate(1deg); }
@@ -483,6 +483,7 @@ section { position: relative; }
    RESPONSIVE
    ===================================================== */
 @media (max-width: 1024px) {
+    .photo-gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .home-inner {
         grid-template-columns: repeat(6, 1fr);
         grid-template-areas:
