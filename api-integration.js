@@ -4,16 +4,14 @@
 
 // GitHub API Configuration
 const GITHUB_USERNAME = 'emilyntagaan';
-
 // EmailJS Configuration
 const EMAILJS_PUBLIC_KEY = '_bLTiMPdlxDlC_T3L';
 const EMAILJS_SERVICE_ID = 'service_1zy16sm';
 const EMAILJS_TEMPLATE_ID = 'template_a0hew8g';
 
-// Mailchimp Configuration
-const MAILCHIMP_API_KEY = 'b9e543b9d18fb96b60ecd64e4d9891b4-us15';
-const MAILCHIMP_AUDIENCE_ID = '2bfc95679b';
-const MAILCHIMP_SERVER_PREFIX = 'us15';
+// Mailchimp credentials live only in the Netlify function's environment
+// variables (MAILCHIMP_API_KEY, MAILCHIMP_AUDIENCE_ID, MAILCHIMP_SERVER_PREFIX).
+// Never put the API key in browser code.
 
 // Project images
 const PROJECT_IMAGES = {
@@ -106,7 +104,7 @@ function buildProjectCard(project, number) {
             <div class="project-image-wrapper">
                 ${project.image
                     ? `<img src="${project.image}" alt="${project.name} preview" class="project-image" />`
-                    : `<div style="width:100%;height:100%;background:linear-gradient(135deg,#c1e899,#e6f0dc);display:flex;align-items:center;justify-content:center;color:#55883b;font-size:2.5rem;">📁</div>`
+                    : `<div style="width:100%;height:100%;background:#6A1A25;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">📁</div>`
                 }
                 <div class="project-image-overlay">
                     <div class="project-overlay-links">
@@ -117,7 +115,7 @@ function buildProjectCard(project, number) {
                     </div>
                 </div>
                 <div class="project-number">${numLabel}</div>
-                <div class="github-badge" style="position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,0.65);color:white;padding:0.4rem 0.85rem;border-radius:20px;font-size:0.78rem;display:flex;align-items:center;gap:0.45rem;backdrop-filter:blur(6px);">
+                <div class="github-badge">
                     <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                     GitHub
                 </div>
@@ -265,7 +263,7 @@ async function fetchGitHubProjects() {
     if (track) {
         track.innerHTML = `
             <div class="loading-projects" style="text-align:center;padding:4rem;grid-column:1/-1;">
-                <div style="width:50px;height:50px;border:5px solid #c1e899;border-top-color:#55883b;border-radius:50%;margin:0 auto 1rem;animation:spin 1s linear infinite;"></div>
+                <div style="width:50px;height:50px;border:5px solid rgba(71,16,26,0.2);border-top-color:#6A1A25;border-radius:50%;margin:0 auto 1rem;animation:spin 1s linear infinite;"></div>
                 <p style="color:var(--text-primary);">Loading projects from GitHub...</p>
             </div>
         `;
@@ -385,12 +383,6 @@ function clearError(input) {
 function initMailchimp() {
     const newsletterForm = document.getElementById('newsletter-form');
     if (!newsletterForm) return;
-
-    if (!MAILCHIMP_API_KEY || MAILCHIMP_API_KEY === 'YOUR_MAILCHIMP_API_KEY' ||
-        !MAILCHIMP_AUDIENCE_ID || MAILCHIMP_AUDIENCE_ID === 'YOUR_AUDIENCE_ID') {
-        console.log('Mailchimp not configured');
-        return;
-    }
 
     newsletterForm.addEventListener('submit', async function(e) {
         e.preventDefault();

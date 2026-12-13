@@ -82,7 +82,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const target = document.querySelector(this.getAttribute('href'));
         
         if (target) {
-            const offsetTop = target.offsetTop - 70;
+            const offsetTop = target.offsetTop - 80;
             window.scrollTo({
                 top: offsetTop,
                 behavior: 'smooth'
@@ -107,31 +107,6 @@ tabButtons.forEach(button => {
         button.classList.add('active');
         document.getElementById(targetTab).classList.add('active');
     });
-});
-
-// ===================================
-// PARALLAX EFFECT FOR HOME SECTION (DISABLED ON MOBILE)
-// ===================================
-const profileFrame = document.querySelector('.profile-frame');
-const introContent = document.querySelector('.intro-content');
-
-window.addEventListener('scroll', () => {
-    if (window.innerWidth > 768) {
-        const scrolled = window.scrollY;
-        const homeSection = document.querySelector('.home-section');
-        
-        if (homeSection && scrolled < homeSection.offsetHeight) {
-            if (profileFrame) {
-                profileFrame.style.transform = `translateY(${scrolled * 0.3}px)`;
-            }
-            if (introContent) {
-                introContent.style.transform = `translateY(${scrolled * 0.2}px)`;
-            }
-        }
-    } else {
-        if (profileFrame) profileFrame.style.transform = '';
-        if (introContent) introContent.style.transform = '';
-    }
 });
 
 // ===================================
@@ -199,7 +174,7 @@ rippleStyle.textContent = `
     .ripple {
         position: absolute;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.6);
+        background: rgba(234, 220, 192, 0.45);
         transform: scale(0);
         animation: ripple-animation 0.6s ease-out;
         pointer-events: none;
@@ -209,30 +184,6 @@ rippleStyle.textContent = `
     }
 `;
 document.head.appendChild(rippleStyle);
-
-// ===================================
-// PROJECT CARDS HOVER EFFECT (DISABLED ON MOBILE)
-// ===================================
-const projectCards = document.querySelectorAll('.project-card');
-
-projectCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        if (window.innerWidth > 768) {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = (y - centerY) / 20;
-            const rotateY = (centerX - x) / 20;
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
-        }
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-    });
-});
 
 // ===================================
 // SKILLS — Animate bars on scroll
@@ -274,24 +225,22 @@ scrollTopStyle.textContent = `
         width: 50px;
         height: 50px;
         border-radius: 50%;
-        background: linear-gradient(135deg, var(--chocolate), #7a5229);
-        color: white;
+        background: var(--wine);
+        color: var(--cream);
         border: none;
         cursor: pointer;
         opacity: 0;
         visibility: hidden;
         transition: all 0.3s ease;
         z-index: 999;
-        box-shadow: 0 4px 16px rgba(154, 103, 53, 0.3);
+        box-shadow: 0 10px 24px -10px rgba(40, 6, 12, 0.7);
         display: flex;
         align-items: center;
         justify-content: center;
     }
     .scroll-to-top.visible { opacity: 1; visibility: visible; }
     .scroll-to-top:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 20px rgba(154, 103, 53, 0.4);
-        background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+                background: var(--wine-deep);
     }
     .scroll-to-top svg { width: 24px; height: 24px; }
     @media (max-width: 768px) {
@@ -351,7 +300,7 @@ window.addEventListener('resize', () => {
 // ===================================
 // CONSOLE EASTER EGG
 // ===================================
-console.log('%c👋 Hello Developer!', 'font-size: 24px; font-weight: bold; color: #55883b;');
+console.log('%c👋 Hello Developer!', 'font-size: 24px; font-weight: bold; color: #6A1A25;');
 console.log('%cInterested in the code? Let\'s connect!', 'font-size: 14px; color: #9A6735;');
 console.log('%c📧 emilyntagaan18@gmail.com', 'font-size: 12px; color: #3d6029;');
 
@@ -376,7 +325,7 @@ document.addEventListener('mousedown', () => {
 const a11yStyle = document.createElement('style');
 a11yStyle.textContent = `
     body.keyboard-nav *:focus {
-        outline: 3px solid var(--primary-green);
+        outline: 3px solid var(--blush);
         outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {

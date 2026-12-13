@@ -4,18 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emilyn B. Tagaan - IT Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="carousel-styles.css">
-    <link rel="stylesheet" href="gallery-styles.css">
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
+            <a href="#home" class="logo" aria-label="Go to top">
                 <span class="logo-initial">ET</span>
                 <span class="logo-text">Portfolio</span>
-            </div>
+            </a>
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
@@ -29,26 +31,22 @@
         </div>
     </nav>
 
-    <!-- Home Section -->
+    <!-- Home Section (bento) -->
     <section id="home" class="home-section">
-        <div class="home-bg" aria-hidden="true">
-            <div class="bg-blob blob-1"></div>
-            <div class="bg-blob blob-2"></div>
-            <div class="bg-blob blob-3"></div>
-        </div>
         <div class="home-inner">
-            <div class="home-photo profile-showcase">
-                <div class="photo-ring" aria-hidden="true"></div>
-                <div class="photo-circle" aria-hidden="true"></div>
-                <img src="images/emilyntagaan.png" alt="Emilyn B. Tagaan" class="profile-photo">
-                <div class="status-badge">
+            <figure class="home-photo profile-showcase">
+                <div class="photo-arch">
+                    <img src="images/emilyntagaan.png" alt="Emilyn B. Tagaan" class="profile-photo">
+                </div>
+                <figcaption class="status-badge">
                     <span class="status-dot"></span>
                     Available for opportunities
-                </div>
-            </div>
-            <div class="home-text intro-content">
-                <div class="greeting">Hello, I'm</div>
-                <h1 class="name-title">Emilyn B.<br>Tagaan</h1>
+                </figcaption>
+            </figure>
+
+            <div class="home-text">
+                <p class="greeting">Hello, I'm</p>
+                <h1 class="name-title">Emilyn B. Tagaan</h1>
                 <div class="title-wrapper">
                     <span class="professional-title">Information Technology Student | Future Game Developer Designer</span>
                 </div>
@@ -60,21 +58,32 @@
                     I am a dedicated IT student passionate about creating innovative digital solutions through code. I enjoy transforming ideas into interactive and meaningful digital experiences while continuously improving my technical and creative skills.
                 </p>
                 <div class="cta-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    <a href="#projects" class="btn btn-primary">View my work</a>
+                    <a href="#contact" class="btn btn-secondary">Get in touch</a>
                 </div>
             </div>
-        </div>
-        <div class="scroll-down">
-            <span>Scroll Down</span>
-            <div class="scroll-arrow"></div>
+
+            <div class="hero-stats">
+                <div class="hero-stat"><span class="hero-stat-number">8</span><span class="hero-stat-label">Tools</span></div>
+                <div class="hero-stat"><span class="hero-stat-number">9</span><span class="hero-stat-label">Featured projects</span></div>
+                <div class="hero-stat"><span class="hero-stat-number">3</span><span class="hero-stat-label">Robotics builds</span></div>
+            </div>
+
+            <a href="#projects" class="hero-work" aria-label="See my projects">
+                <span class="hero-work-thumbs">
+                    <img src="images/queueno.png" alt="">
+                    <img src="images/norte.png" alt="">
+                    <img src="images/alamatiko.png" alt="">
+                </span>
+                <span class="hero-work-text">See my projects</span>
+            </a>
         </div>
     </section>
 
     <!-- About Me Section -->
     <section id="about" class="about-section">
         <div class="section-header">
-            <span class="section-label">Get To Know Me</span>
+            <span class="section-label">Get to know me</span>
             <h2 class="section-title">About Me</h2>
         </div>
 
@@ -213,15 +222,15 @@
     <!-- Skills Section -->
     <section id="skills" class="skills-section">
         <div class="section-header">
-            <span class="section-label">What I Can Do</span>
-            <h2 class="section-title">Technical Skills</h2>
+            <span class="section-label">What I can do</span>
+            <h2 class="section-title">Technical skills</h2>
             <p class="skills-section-subtitle">Tools and technologies I work with to build digital experiences</p>
         </div>
         <div class="skills-universe">
             <div class="skills-category-block">
                 <div class="skills-category-label">
                     <span class="skills-category-dot"></span>
-                    Languages &amp; Markup
+                    Languages and markup
                 </div>
                 <div class="skills-row">
                     <div class="skill-card">
@@ -257,7 +266,7 @@
             <div class="skills-category-block">
                 <div class="skills-category-label">
                     <span class="skills-category-dot dot-chocolate"></span>
-                    Databases &amp; Platforms
+                    Databases and platforms
                 </div>
                 <div class="skills-row">
                     <div class="skill-card skill-card--alt">
@@ -296,8 +305,8 @@
     <!-- FEATURED PROJECTS SECTION -->
     <section id="projects" class="projects-section">
         <div class="section-header">
-            <span class="section-label">My Work</span>
-            <h2 class="section-title">Featured Projects</h2>
+            <span class="section-label">My work</span>
+            <h2 class="section-title">Featured projects</h2>
             <p class="projects-section-subtitle">A selection of things I've built — from console games to mobile apps</p>
         </div>
 
@@ -318,7 +327,6 @@
                             </a>
                         </div>
                     </div>
-                    <div class="project-number">01</div>
                 </div>
                 <div class="project-content">
                     <div class="project-meta">
@@ -362,7 +370,6 @@
                             </a>
                         </div>
                     </div>
-                    <div class="project-number">02</div>
                 </div>
                 <div class="project-content">
                     <div class="project-meta">
@@ -406,7 +413,6 @@
                             </a>
                         </div>
                     </div>
-                    <div class="project-number">03</div>
                 </div>
                 <div class="project-content">
                     <div class="project-meta">
@@ -438,22 +444,11 @@
 
         <!-- OTHER PROJECTS GALLERY — Robotehcs -->
 
-        <!-- Gallery Divider -->
-        <div class="gallery-section-divider">
-            <span class="gallery-divider-line"></span>
-            <span class="gallery-divider-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
-                    <polyline points="21 15 16 10 5 21"/>
-                </svg>
-            </span>
-            <span class="gallery-divider-line"></span>
-        </div>
-
+        <div class="gallery-panel">
         <!-- Gallery Header -->
         <div class="gallery-header">
             <div class="gallery-label-row">
-                <span class="section-label gallery-sub-label">Other Projects</span>
+                <span class="section-label gallery-sub-label">Other projects</span>
             </div>
             <h3 class="gallery-group-name">Robotehcs</h3>
             <p class="gallery-group-desc">A collection of moments from our robotics journey — competitions, builds, and breakthroughs.</p>
@@ -464,7 +459,7 @@
 
             <div class="photo-frame">
                 <div class="photo-frame-inner">
-                    <img src="images/formative1.png" alt="Robotics project" class="photo-img">
+                    <img src="images/formative1.png" alt="" class="photo-img">
                     <div class="photo-info-panel">
                         <span class="photo-info-title">Water Level Detection Game</span>
                         <span class="photo-info-desc">A sensor-based game where the player adjusts the water level to match the target shown on the LCD within a time limit.</span>
@@ -475,7 +470,7 @@
 
             <div class="photo-frame">
                 <div class="photo-frame-inner">
-                    <img src="images/formative2.png" alt="Robotics project" class="photo-img">
+                    <img src="images/formative2.png" alt="" class="photo-img">
                     <div class="photo-info-panel">
                         <span class="photo-info-title">Minecraft Ultrasonic Creeper</span>
                         <span class="photo-info-desc">An LED-crowned creeper that uses an ultrasonic sensor and servo motor to react to distance, lighting more LEDs as objects get closer.</span>
@@ -486,7 +481,7 @@
 
             <div class="photo-frame">
                 <div class="photo-frame-inner">
-                    <img src="images/formative3.png" alt="Robotics project" class="photo-img">
+                    <img src="images/formative3.png" alt="" class="photo-img">
                     <div class="photo-info-panel">
                         <span class="photo-info-title">Apat Dapat, Dapat Apat -1</span>
                         <span class="photo-info-desc">A 2-player mini arcade system controlled by joysticks featuring Tic-Tac-Toe, Minesweeper, and Connect 4.</span>
@@ -496,13 +491,14 @@
             </div>
 
         </div>
+        </div>
     </section>
 
     <!--CONTACT SECTION -->
     <section id="contact" class="contact-section">
         <div class="section-header">
-            <span class="section-label">Let's Connect</span>
-            <h2 class="section-title">Get In Touch</h2>
+            <span class="section-label">Let's connect</span>
+            <h2 class="section-title">Get in touch</h2>
             <p class="contact-section-subtitle">Have a project in mind or just want to say hi? I'd love to hear from you.</p>
         </div>
 
@@ -510,17 +506,17 @@
             <!-- Left: Info Panel -->
             <div class="contact-info-panel">
                 <div class="contact-info-inner">
-                    <h3 class="contact-info-heading">Let's build something <span class="contact-info-highlight">together</span></h3>
+                    <h3 class="contact-info-heading">Let's build something together</h3>
                     <p class="contact-info-text">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out through any of the channels below.</p>
 
                     <div class="contact-methods">
-                        <a href="/cdn-cgi/l/email-protection#6c090105001502180d0b0d0d025d542c0b010d0500420f0301" class="contact-method">
+                        <a href="mailto:emilyntagaan18@gmail.com" class="contact-method">
                             <div class="method-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                             </div>
                             <div class="method-details">
                                 <span class="method-label">Email</span>
-                                <span class="method-value"><span class="__cf_email__" data-cfemail="50353d393c293e24313731313e616810373d31393c7e333f3d">[email&#160;protected]</span></span>
+                                <span class="method-value">emilyntagaan18@gmail.com</span>
                             </div>
                             <div class="method-arrow">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -598,7 +594,7 @@
                     <button type="submit" class="btn btn-primary submit-btn">
                         <span class="btn-text">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                            Send Message
+                            Send message
                         </span>
                         <span class="btn-loader"></span>
                     </button>
@@ -640,7 +636,7 @@
                     <div class="footer-logo-mark">ET</div>
                     <span>Emilyn B. Tagaan</span>
                 </div>
-                <p class="footer-copy">&copy; 2025 Emilyn B. Tagaan. All rights reserved.</p>
+                <p class="footer-copy">&copy; 2026 Emilyn B. Tagaan. All rights reserved.</p>
                 <div class="footer-social">
                     <a href="https://www.facebook.com/emilyn.lennn" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook">
                         <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
